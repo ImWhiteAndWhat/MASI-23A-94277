@@ -1,0 +1,3 @@
+123456789,Jan,Kowalski,no,137
+111111111,andrzej,andrzeee,no,5
+987654321,Aleksandra,Nowak,yes,13

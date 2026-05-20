@@ -1,0 +1,9 @@
+aaa,aaa,chief
+ccc,ccc,man
+test2,test2,man
+bbb,bbb,chief
+pppp,pppp,chief
+qqqq,qqqq,man
+police_chief,chiefpassword,chief
+test1,test1,man
+police_man,password123,man

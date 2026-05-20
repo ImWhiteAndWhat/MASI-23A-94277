@@ -1,0 +1,104 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.collections.FXCollections?>
+<?import java.lang.String?>
+
+<ScrollPane xmlns="http://javafx.com/javafx"
+            xmlns:fx="http://javafx.com/fxml"
+            fx:controller="com.example.policeapp.HelloController"
+            fitToWidth="true"
+            fitToHeight="true"
+            style="-fx-background: #f0f0f0;">
+
+    <VBox spacing="15" alignment="TOP_CENTER" style="-fx-padding: 20;" fillWidth="true">
+
+        <VBox fx:id="loginPane" spacing="10" alignment="CENTER"
+              style="-fx-padding: 20; -fx-background-color: white; -fx-border-color: #ccc; -fx-border-radius: 5; -fx-background-radius: 5;">
+            <Label text="Logowanie" style="-fx-font-weight: bold; -fx-font-size: 14;"/>
+            <TextField fx:id="usernameField" promptText="Nazwa użytkownika" maxWidth="300"/>
+            <PasswordField fx:id="passwordField" promptText="Hasło" maxWidth="300"/>
+            <Button text="Zaloguj się" onAction="#onLoginClicked" maxWidth="300"/>
+        </VBox>
+
+        <Label fx:id="statusLabel" text="Brak akcji." style="-fx-font-weight: bold;"/>
+
+        <VBox fx:id="contentBox" spacing="20" alignment="TOP_CENTER" visible="false" fillWidth="true">
+
+            <VBox fx:id="managementBox" spacing="10" alignment="CENTER"
+                  style="-fx-padding: 15; -fx-background-color: #fff3e0; -fx-border-color: #ccc; -fx-border-radius: 5;"
+                  visible="false">
+                <Label text="Panel zarządzania" style="-fx-font-weight: bold;"/>
+                <HBox spacing="10" alignment="CENTER">
+                    <TextField fx:id="newUserField" promptText="Nowy użytkownik" HBox.hgrow="ALWAYS"/>
+                    <PasswordField fx:id="newPasswordField" promptText="Nowe hasło" HBox.hgrow="ALWAYS"/>
+                    <ComboBox fx:id="newRoleField" promptText="Wybierz rolę" HBox.hgrow="ALWAYS">
+                        <items>
+                            <FXCollections fx:factory="observableArrayList">
+                                <String fx:value="man"/>
+                                <String fx:value="chief"/>
+                            </FXCollections>
+                        </items>
+                    </ComboBox>
+                </HBox>
+                <HBox spacing="10" alignment="CENTER">
+                    <Button text="➕ Dodaj" onAction="#addUser" style="-fx-base: #4CAF50;"/>
+                    <Button text="➖ Usuń" onAction="#removeUser" style="-fx-base: #F44336;"/>
+                    <TextField fx:id="checkUserField" promptText="Nazwa użytkownika" HBox.hgrow="ALWAYS"/>
+                    <Button text="ℹ️ Sprawdź" onAction="#onCheckUserClicked" style="-fx-base: #9C27B0;"/>
+                </HBox>
+            </VBox>
+
+            <VBox fx:id="policemanActionsBox" spacing="10" alignment="CENTER"
+                  style="-fx-padding: 15; -fx-background-color: #e8f5e9; -fx-border-color: #ccc; -fx-border-radius: 5;"
+                  visible="false">
+                <Label text="Akcje policyjne" style="-fx-font-weight: bold;"/>
+                <HBox spacing="10" alignment="CENTER">
+                    <TextField fx:id="checkDriverIdField" promptText="ID kierowcy" HBox.hgrow="ALWAYS"/>
+                    <Button text="🔍 Sprawdź kierowcę" onAction="#onCheckDriverClicked" style="-fx-base: #2196F3;"/>
+                    <TextField fx:id="licensePlateField" promptText="Nr rejestracyjny" HBox.hgrow="ALWAYS"/>
+                    <Button text="🚗 Sprawdź pojazd" onAction="#onCheckLicensePlateClicked" style="-fx-base: #2196F3;"/>
+                </HBox>
+                <HBox spacing="10" alignment="CENTER">
+                    <TextField fx:id="driverIdField" promptText="ID kierowcy" HBox.hgrow="ALWAYS"/>
+                    <TextField fx:id="penaltyPointsField" promptText="Punkty karne" HBox.hgrow="ALWAYS"/>
+                    <TextField fx:id="fineAmountField" promptText="Grzywna ($)" HBox.hgrow="ALWAYS"/>
+                </HBox>
+                <TextField fx:id="reasonField" promptText="Powód" maxWidth="Infinity"/>
+                <Button text="📝 Wystaw mandat" onAction="#issuePenaltyTicket" style="-fx-base: #FF9800; -fx-pref-width: 200;"/>
+            </VBox>
+
+            <VBox fx:id="reportBox" spacing="10" alignment="CENTER"
+                  style="-fx-padding: 15; -fx-background-color: white; -fx-border-color: #ccc; -fx-border-radius: 5;"
+                  visible="false">
+                <Label text="Raport dzienny" style="-fx-font-weight: bold;"/>
+                <TextArea fx:id="reportTextArea" promptText="Treść raportu..." wrapText="true" prefHeight="100"/>
+                <Button text="💾 Zapisz raport" onAction="#onSaveReportClicked" style="-fx-base: #607D8B;"/>
+            </VBox>
+
+            <VBox fx:id="messagingBox" spacing="10" alignment="CENTER"
+                  style="-fx-padding: 15; -fx-background-color: #e3f2fd; -fx-border-color: #ccc; -fx-border-radius: 5;"
+                  visible="false">
+                <Label text="Komunikacja" style="-fx-font-weight: bold;"/>
+                <ComboBox fx:id="recipientComboBox" promptText="Wybierz odbiorcę" maxWidth="Infinity"/>
+                <TextArea fx:id="messageTextArea" promptText="Wpisz wiadomość..." wrapText="true" prefHeight="80" minHeight="80"/>
+                <HBox spacing="10" alignment="CENTER">
+                    <Button text="[>] Wyślij" onAction="#onSendMessageClicked" style="-fx-base: #1976D2;"/>
+                    <Button text="O odśwież" onAction="#onRefreshMessagesClicked" style="-fx-base: #009688;"/>
+                </HBox>
+                <ListView fx:id="messagesListView" prefHeight="150" minHeight="120" maxWidth="Infinity"/>
+            </VBox>
+
+            <VBox fx:id="problemReportBox" spacing="10" alignment="CENTER"
+                  style="-fx-padding: 15; -fx-background-color: #ffebee; -fx-border-color: #ccc; -fx-border-radius: 5;"
+                  visible="false">
+                <Label text="Zgłoś problem" style="-fx-font-weight: bold;"/>
+                <TextArea fx:id="problemReportTextArea" promptText="Opisz problem..." wrapText="true" prefHeight="100"/>
+                <Button text="📢 Zgłoś problem" onAction="#onReportProblemClicked" style="-fx-base: #F44336;"/>
+            </VBox>
+
+            <Button fx:id="logoutButton" text="Wyloguj się" onAction="#onLogoutClicked" style="-fx-base: #9E9E9E;"/>
+        </VBox>
+    </VBox>
+</ScrollPane>
